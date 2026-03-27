@@ -1,0 +1,46 @@
+body {
+    width: 350px;
+    padding: 14px;
+    color: #191D1E;
+    background: #FAFAFA;
+
+    #brand-container {
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .brand-logo {
+                height: 40px;
+                width: 40px;
+                border-radius: 10px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(135deg, #E8F1F3, #FFFFFF);
+                border: 1px solid #E1E2E3;
+
+                img {
+                    height: 24px;
+                    width: 24px;
+                }
+            }
+
+            h1 {
+                font-size: 16px;
+                line-height: 1.25;
+                font-weight: 700;
+                margin: 0;
+                color: #0D313C;
+            }
+        }
+
+        .brand-desc {
+            margin: 8px 0 0;
+            color: #717680;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+    }
+}
