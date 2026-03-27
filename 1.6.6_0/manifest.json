@@ -1,0 +1,28 @@
+{
+   "action": {
+      "default_popup": "popup/popup.html"
+   },
+   "background": {
+      "service_worker": "background/background.js",
+      "type": "module"
+   },
+   "content_scripts": [ {
+      "exclude_matches": [ "https://*.theia.fr/playtest/godlike/*" ],
+      "js": [ "content/content.js" ],
+      "matches": [ "https://*.theia.fr/playtest/*" ],
+      "run_at": "document_start"
+   } ],
+   "description": "L'extension THEIA est utilisée dans le cadre d’épreuves numériques organisées par des établissements d’enseignement.",
+   "host_permissions": [ "https://*.theia.fr/*" ],
+   "icons": {
+      "128": "assets/icon-128.png",
+      "16": "assets/icon-16.png",
+      "48": "assets/icon-48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqm0qOcvU95dmyL3avSMRO2u37QjNsFkQpWB43BYsp6nAf8gzEcqBGyWK2lp1jXEo7iY8SFxiPbXfdTZCpdMy3UUuWtY2Ll+LA55A2p0GSm+8iGpXXejCyYelrIV6zKT88zkgmU+lImUzK6alf1yJFmXR7M4uy8NGChXJpC5kJ9Mgl6hw9/Ax588Y1nL0uY2T+tIs1sG5R8UMNOlybjrwfRypA0Rupr+BTNt26diFVtMz43NwlX2egfjeOqTId4M/rwhmpaddNFTe9/+EFt31T+0D4dpVQ8Wo/lFQ3i6pXK73SD78YLyU6mtfN9p+3KM1eE6mLuveHx+7LNHsOC0slQIDAQAB",
+   "manifest_version": 3,
+   "name": "Plugin THEIA",
+   "permissions": [ "activeTab", "scripting", "tabs", "windows", "management", "system.display", "idle", "storage" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "1.6.6"
+}
