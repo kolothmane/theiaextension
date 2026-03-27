@@ -1,0 +1,26 @@
+{
+   "action": {
+      "default_popup": "popup/popup.html"
+   },
+   "background": {
+      "service_worker": "background/background.js",
+      "type": "module"
+   },
+   "content_scripts": [ {
+      "exclude_matches": [ "https://*.theia.fr/playtest/godlike/*" ],
+      "js": [ "content/content.js" ],
+      "matches": [ "https://*.theia.fr/playtest/*" ],
+      "run_at": "document_start"
+   } ],
+   "description": "L'extension THEIA est utilisée dans le cadre d'épreuves numériques organisées par des établissements d'enseignement.",
+   "host_permissions": [ "https://*.theia.fr/*" ],
+   "icons": {
+      "128": "assets/icon-128.png",
+      "16": "assets/icon-16.png",
+      "48": "assets/icon-48.png"
+   },
+   "manifest_version": 3,
+   "name": "Plugin THEIA",
+   "permissions": [ "activeTab", "scripting", "tabs", "windows", "management", "system.display", "idle", "storage" ],
+   "version": "1.6.6"
+}

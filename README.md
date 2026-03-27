@@ -165,12 +165,110 @@ Les messages acceptés par le background sont :
 
 **Background :**
 - Au démarrage et à chaque changement (`chrome.management.onEnabled/onDisabled`), liste toutes les extensions installées via `chrome.management.getAll()`.
-- Compare chaque extension active à une liste noire interne (`Zs`).
+- Compare chaque extension active à une liste noire interne (`Zs`) codée en dur dans le script.
 - Notifie la page de la présence d'extensions blacklistées ou de leur absence.
 - Ouvre la page `chrome://extensions/?id=<id>` sur demande de la page.
 
 **Content :**
 - Écoute les messages `postMessage` de la page pour relayer les demandes d'ouverture de la page des extensions.
+
+**Liste des extensions blacklistées (91 IDs) :**
+
+La variable `Zs` dans `background/background.js` contient les 91 identifiants Chrome d'extensions considérées comme incompatibles avec le déroulement d'un examen :
+
+| # | ID Chrome |
+|---|-----------|
+| 1 | `ofpnmcalabcbjgholdjcjblkibolbppb` |
+| 2 | `camppjleccjaphfdbohjdohecfnoikec` |
+| 3 | `difoiogjjojoaoomphldepapgpbgkhkb` |
+| 4 | `mhnlakgilnojmhinhkckjpncpbhabphi` |
+| 5 | `jgjaeacdkonaoafenlfkkkmbaopkbilf` |
+| 6 | `enidomlnjnmlajkpchdomplegmajegek` |
+| 7 | `jjdnakkfjnnbbckhifcfchagnpofjffo` |
+| 8 | `aalimjdlnoblcaijckblpolfdchlncfl` |
+| 9 | `jjmmmjpffkhgglibjemorbcjclkenplp` |
+| 10 | `fnmihdojmnkclgjpcoonokmkhjpjechg` |
+| 11 | `npphdmcakmfhllhblkealgkeefamebih` |
+| 12 | `cakobppopkpmmglabcdcklncbckjpkcl` |
+| 13 | `becfinhbfclcgokjlobojlnldbfillpf` |
+| 14 | `bmhcbmnbenmcecpmpepghooflbehcack` |
+| 15 | `dfbnddndcmilnhdfmmaolepiaefacnpo` |
+| 16 | `jcmcneaafjdnbcjgfjjagjhfjfaafknn` |
+| 17 | `kgagmflnaddppdilfjaametfimimkgjn` |
+| 18 | `hlgbcneanomplepojfcnclggenpcoldo` |
+| 19 | `bnaffjbjpgiagpondjlnneblepbdchol` |
+| 20 | `ddlbpiadoechcolndfeaonajmngmhblj` |
+| 21 | `kbfnbcaeplbcioakkpcpgfkobkghlhen` |
+| 22 | `iidnbdjijdkbmajdffnidomddglmieko` |
+| 23 | `nllcnknpjnininklegdoijpljgdjkijc` |
+| 24 | `fllgimdpbnjibpkhecncljdlhfjlkcln` |
+| 25 | `ljfoeinjpaedjfecbmggjgodbgkmjkjk` |
+| 26 | `cdjifpfganmhoojfclednjdnnpooaojb` |
+| 27 | `kadjdnfgjmboohjflabbgppdponlcjhl` |
+| 28 | `blillmbchncajnhkjfdnincfndboieik` |
+| 29 | `meeflhfgplgljdpncgdldcdhcopkcbgb` |
+| 30 | `pfndaklgcligfheioiligjplclmonecj` |
+| 31 | `mbniclmhobmnbnlknjgklejfclhfpfgp` |
+| 32 | `llimhhconnjiflfimocjggfjdlmlhblm` |
+| 33 | `fnpjjmcljgecbdkdepobajebnbnlaolh` |
+| 34 | `jbcjicadnkdbialddmdpcjanfnkokdme` |
+| 35 | `dmhokmejddnmdidhlfkmfopdmjndjnkk` |
+| 36 | `hpgjeojnkmmbhghmokgblagoaeclhfcd` |
+| 37 | `fjhklplbjgmecclcoedbjgbifijmniog` |
+| 38 | `jdnkcmhmkghbbljgkejnkfjnelkdlkci` |
+| 39 | `gmplifeipgjgcogjopbdkdlhjdmbgbcn` |
+| 40 | `eepbipegebghkbeegogiiihfmddcfgde` |
+| 41 | `jjagfggccjklmmojofjfmhpbiheddjmo` |
+| 42 | `kpeojjffclpclpmllfknjblbhnpkagaa` |
+| 43 | `iibninhmiggehlcdolcilmhacighjamp` |
+| 44 | `hfjbmagddngcpeloejdejnfgbamkjaeg` |
+| 45 | `hecbhjnimlpejfeocfjcconpiepianom` |
+| 46 | `klbibkeccnjlkjkiokjodocebajanakg` |
+| 47 | `igkmdkkhpfoohbkjbipdimajfbdfiboi` |
+| 48 | `meimoidfecamngeoanhnpdjjdcefoldn` |
+| 49 | `jffhmoicahekimgjcfkbkcbfhfolacbl` |
+| 50 | `gkocbhdoiplicmigbhhbionhbbfncjnc` |
+| 51 | `nnhgnopghnkckfgagkbimfgclmhgbjbo` |
+| 52 | `gknngnpdmjcoheeaebeaebgofibbcdfp` |
+| 53 | `clbijjdccfagomkofjbggpfejnhnfixb` |
+| 54 | `ldioefohkjniadmagbklfpnoefbgimgb` |
+| 55 | `omhjbdbkgjheajbidepdlmhfpigjboea` |
+| 56 | `aehpbjchceidjahglbbfcogbgiglaadj` |
+| 57 | `ggkklpjalcgnjobjkgookplgbhcodhka` |
+| 58 | `ionnbcbbbopbjcnlaimhbjhnlnkdpkhp` |
+| 59 | `edbeiialhnjhgdbolobhmeohhenmccjj` |
+| 60 | `plpoigfhfcaggjgdifoihnhbadkhjpko` |
+| 61 | `plfhjiffllimibjdgbalegifmfckkmco` |
+| 62 | `ldgogjlogbecagpdpfomiiebiaeilgpd` |
+| 63 | `fcoeoabgfenejglbffodgkkbkcdhcgfn` |
+| 64 | `bcfgmfmiokdnibodkkmjoenfceahiegj` |
+| 65 | `kbhaffhbhcfmogkkbfanilniagcefnhi` |
+| 66 | `lcddneccdkikacmghjagdfbkpefpdnjb` |
+| 67 | `pkpcekmmpgpaiedfchfdmcimogogbeje` |
+| 68 | `hafhkoalnlpoifpidohfjlmeemfifndi` |
+| 69 | `eanggfilgoajaocelnaflolkadkeghjp` |
+| 70 | `njggknpmkjapgklcfhaiigafiiebpchm` |
+| 71 | `kifiejfehenpclioppfgjeginkeiaheb` |
+| 72 | `ilgkcoockdhdpkikaakkjacblhpmdmeo` |
+| 73 | `bchkdkhfodkkpohjhabdgfhpgjkkgfhg` |
+| 74 | `pcidjibdjjfeigllnfkacaniapjkcejc` |
+| 75 | `hajphibbdloomfdkeoejchiikjggnaif` |
+| 76 | `kfnboibnjcpldbmeielppdepcpliogeb` |
+| 77 | `kmdgaoalcjcefbgaiookdaigjeepoldf` |
+| 78 | `aapbdbdomjkkjkaonfhkkikfgjllcleb` |
+| 79 | `onhiacboedfinnofagfgoaanfedhmfab` |
+| 80 | `noaijdpnepcgjemiklgfkcfbkokogabh` |
+| 81 | `cofdbpoegempjloogbagkncekinflcnj` |
+| 82 | `liecbddmkiiihnedobmlmillhodjkdmb` |
+| 83 | `nlipoenfbbikpbjkfpfillcgkoblgpmj` |
+| 84 | `bpconcjcammlapcogcnnelfmaeghhagj` |
+| 85 | `mbniclmhobmnbdlbpiphghaielnnpgdp` |
+| 86 | `lmbopdiikkamfphhgcckcjhojnokgfeo` |
+| 87 | `pmpbkcpplelpcphbapailejddbcebnmb` |
+| 88 | `npnbdojkgkbcdfdjlfdmplppdphlhhcf` |
+| 89 | `dmgkiikdlhmpikkhpiplldicbnicmboc` |
+| 90 | `oggldcoocphbgnghglmapepjnfhahkmj` |
+| 91 | `cobobjakclihkikihgiipckdhjolcepb` |
 
 ---
 
