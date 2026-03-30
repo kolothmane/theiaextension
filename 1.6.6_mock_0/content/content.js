@@ -59,6 +59,17 @@ const AUTHORISATION_EVENTS = {
 let sessionContext = {};
 
 // ---------------------------------------------------------------------------
+// Timing helpers
+// ---------------------------------------------------------------------------
+
+/** Resolve after a uniformly random delay in [min, max] ms. */
+function randomDelay(min, max) {
+  return new Promise((resolve) =>
+    setTimeout(resolve, min + Math.random() * (max - min)),
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 
@@ -111,11 +122,14 @@ async function stopAllFeatures() {
 /**
  * Simulate authorisation checks for media features.
  * The real extension would call getDisplayMedia / getUserMedia here.
- * The mock immediately emits the positive "allowed" event and acknowledges
- * the "init" greeting to the background.
+ * The mock emits the positive "allowed" event after a realistic delay
+ * (mimicking the time for a browser permission prompt to appear and for
+ * the user to grant access), then acknowledges the "init" greeting.
  */
 async function checkAuthorisations() {
   for (const feature of AUTHORISATION_FEATURES) {
+    // Each feature simulates an independent permission negotiation.
+    await randomDelay(300, 1500);
     relayEventToPage(AUTHORISATION_EVENTS[feature]);
     await sendToBackground("init", feature);
   }

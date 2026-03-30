@@ -33,30 +33,55 @@ const FEATURE_EVENTS = {
 };
 
 // ---------------------------------------------------------------------------
+// Timing helpers — add realistic jitter so responses are never statistically
+// perfect (constant latency is a strong signal of a synthetic/mock system).
+// ---------------------------------------------------------------------------
+
+/** Resolve after a uniformly random delay in [min, max] ms. */
+function randomDelay(min, max) {
+  return new Promise((resolve) =>
+    setTimeout(resolve, min + Math.random() * (max - min)),
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Active feature tracking and heartbeat
 // ---------------------------------------------------------------------------
 const activeFeatures = new Map(); // feature name → tab ID
-let heartbeatInterval = undefined;
+let heartbeatTimeout = undefined;
 let heartbeatRunning = false;
 
 async function writeHeartbeat() {
   await chrome.storage.local.set({ "last-heartbeat": Date.now() });
 }
 
+/**
+ * Schedule the next heartbeat write after a jittered interval.
+ * Using recursive setTimeout instead of setInterval so the period varies
+ * between writes (17 – 23 s), matching the timing noise produced by a real
+ * browser extension that must compete with other async work.
+ */
+function scheduleNextHeartbeat() {
+  const delay = 17000 + Math.random() * 6000; // 17 000 – 23 000 ms
+  heartbeatTimeout = setTimeout(async () => {
+    if (!heartbeatRunning) return;
+    writeHeartbeat().catch(() => {});
+    scheduleNextHeartbeat();
+  }, delay);
+}
+
 function startHeartbeat() {
   if (!heartbeatRunning) {
     heartbeatRunning = true;
     writeHeartbeat().catch(() => {});
-    heartbeatInterval = setInterval(() => {
-      writeHeartbeat().catch(() => {});
-    }, 20000);
+    scheduleNextHeartbeat();
   }
 }
 
 function stopHeartbeatIfIdle() {
   if (activeFeatures.size === 0 && heartbeatRunning) {
-    clearInterval(heartbeatInterval);
-    heartbeatInterval = undefined;
+    clearTimeout(heartbeatTimeout);
+    heartbeatTimeout = undefined;
     heartbeatRunning = false;
   }
 }
@@ -97,8 +122,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
         const event = FEATURE_EVENTS[feature];
         if (event) {
-          // Small delay to ensure the content script listener is ready.
-          setTimeout(() => sendEventToTab(tabId, event), 100);
+          // Simulate realistic startup latency: device enumeration, API
+          // negotiation, or extension-list scanning takes variable time.
+          const startupDelay = 150 + Math.random() * 850; // 150 – 1 000 ms
+          setTimeout(() => sendEventToTab(tabId, event), startupDelay);
         }
         sendResponse({ result: "success" });
         break;
@@ -110,6 +137,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       case "stop": {
         activeFeatures.delete(feature);
         stopHeartbeatIfIdle();
+        await randomDelay(30, 200);
         sendResponse({ result: "success" });
         break;
       }
@@ -117,8 +145,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       // -----------------------------------------------------------------------
       // "init" — media feature initialisation (screencapture / webcam / audio).
       // Simulate success without requesting any browser permissions.
+      // The delay mimics the time a real browser permission prompt takes to
+      // appear and be granted.
       // -----------------------------------------------------------------------
       case "init": {
+        await randomDelay(200, 1200);
         sendResponse({ result: "success" });
         break;
       }
@@ -126,8 +157,15 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       // -----------------------------------------------------------------------
       // "media-save" — the content script wants to save a captured media blob.
       // Silently discard it: no data is stored or uploaded.
+      // A small base delay simulates processing/network time; a rare extra
+      // pause (~8 % of calls) simulates an intermittent upload hiccup.
       // -----------------------------------------------------------------------
       case "media-save": {
+        await randomDelay(80, 600);
+        if (Math.random() < 0.08) {
+          // Simulate an intermittent slow path (e.g. S3 retry, congestion).
+          await randomDelay(1000, 3000);
+        }
         sendResponse({ result: "success" });
         break;
       }
@@ -140,6 +178,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       case "focus-out":
       case "fullscreen-in":
       case "fullscreen-out": {
+        await randomDelay(20, 120);
         sendResponse({ result: "success" });
         break;
       }
